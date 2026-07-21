@@ -1,0 +1,7 @@
+node_modules
+dist
+.git
+*.wav
+*.mid
+PROMPT.md
+.DS_Store

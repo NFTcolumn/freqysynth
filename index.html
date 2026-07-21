@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Hum a melody. Get a synth line." />
+    <title>FREQYSYNTH — HUM TO SYNTH</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <h1 class="masthead__mark">FREQYSYNTH</h1>
+        <p class="masthead__sub">HUM<span aria-hidden="true">→</span>SYNTH</p>
+        <p class="masthead__status" id="status" role="status" aria-live="polite">READY / PRESS RECORD</p>
+      </header>
+
+      <main class="rig">
+        <section class="panel panel--capture" aria-label="Capture">
+          <button id="record" class="record" type="button" aria-pressed="false">
+            <span class="record__glyph" aria-hidden="true"></span>
+            <span class="record__word">RECORD</span>
+            <span class="record__time" id="record-time">00.0</span>
+          </button>
+          <dl class="readout" id="capture-readout">
+            <div><dt>PITCH</dt><dd id="rd-pitch">—</dd></div>
+            <div><dt>NOTE</dt><dd id="rd-note">—</dd></div>
+            <div><dt>LEVEL</dt><dd id="rd-level">—</dd></div>
+            <div><dt>NOTES</dt><dd id="rd-count">0</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel panel--scope" aria-label="Signal">
+          <h2 class="panel__title">SIGNAL <span id="scope-mode">WAVEFORM</span></h2>
+          <canvas id="scope" class="canvas"></canvas>
+        </section>
+
+        <section class="panel panel--transport" aria-label="Transport">
+          <div class="transport" id="transport"></div>
+        </section>
+
+        <section class="panel panel--roll" aria-label="Piano roll">
+          <h2 class="panel__title">
+            PIANO ROLL
+            <span class="panel__hint panel__hint--pointer">DRAG BODY REPITCH / DRAG EDGE RESIZE / DBL-CLICK DELETE</span>
+            <span class="panel__hint panel__hint--touch">DRAG REPITCH / HOLD TO DELETE</span>
+          </h2>
+          <canvas id="roll" class="canvas canvas--roll"></canvas>
+        </section>
+
+        <section class="panel panel--grid" aria-label="Drum machine">
+          <h2 class="panel__title">
+            DRUM MACHINE
+            <span class="panel__hint">16 STEPS · LOCKED TO BPM · TAP A NAME TO PREVIEW</span>
+          </h2>
+          <div class="grid" id="stepgrid"></div>
+        </section>
+
+        <section class="panel panel--keys" aria-label="Keyboard">
+          <h2 class="panel__title">
+            KEYBOARD
+            <span class="panel__hint panel__hint--pointer">PLAY THE PATCH — TYPE OR CLICK</span>
+            <span class="panel__hint panel__hint--touch">PLAY THE PATCH — TAP</span>
+          </h2>
+          <div class="keys" id="keys"></div>
+        </section>
+
+        <section class="panel panel--presets" aria-label="Presets">
+          <div class="presets" id="presets"></div>
+        </section>
+
+        <div class="racks" id="racks"></div>
+      </main>
+
+      <footer class="colophon">
+        <span>ALL PROCESSING LOCAL / NOTHING UPLOADED</span>
+        <span id="build-note">YIN F0 · 2048 FRAME · 512 HOP</span>
+      </footer>
+    </div>
+
+    <div id="gate" class="gate" hidden>
+      <div class="gate__box">
+        <h2 id="gate-title">MICROPHONE BLOCKED</h2>
+        <p id="gate-body">This browser denied microphone access. Allow it in site settings, then reload.</p>
+        <button type="button" id="gate-dismiss">DISMISS</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

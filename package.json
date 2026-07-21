@@ -1,0 +1,23 @@
+{
+  "name": "freqysynth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "node server.js",
+    "test": "esbuild test/dsp.test.ts --bundle --platform=node --format=esm --outfile=node_modules/.tmp/dsp.test.mjs && node node_modules/.tmp/dsp.test.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}
